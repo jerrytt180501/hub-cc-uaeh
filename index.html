@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Hub 1er CC — UAEH</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Hub 1er CC · UAEH</h1>
+      <p class="subtitle">Zero-friction PWA · Tareas y Banda pa' estudiar</p>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Cambiar tema">Claro</button>
+      <button id="modBtn" class="btn btn-outline" type="button">Moderador</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="tareas" role="tab">Tareas</button>
+    <button class="tab" data-tab="banda" role="tab">Banda</button>
+    <button class="tab" data-tab="datos" role="tab">Horario / Datos</button>
+    <button class="tab" data-tab="calc" role="tab">Calculadora</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAREAS -->
+    <section id="tab-tareas" class="panel active">
+      <form id="tareaForm" class="card stack">
+        <h2>Publicar tarea o aviso</h2>
+        <div class="grid-2">
+          <input name="materia" placeholder="Materia (ej. Fundamentos)" maxlength="60" required />
+          <input name="entrega" placeholder="Entrega (ej. Vie 18:00)" maxlength="40" required />
+        </div>
+        <input name="titulo" placeholder="Título breve" maxlength="100" required />
+        <textarea name="detalle" rows="2" placeholder="Detalles, enlace o rúbrica..." maxlength="400"></textarea>
+        <button class="btn btn-primary" type="submit">Publicar tarea</button>
+      </form>
+      <div id="tareasList" class="stack"></div>
+    </section>
+
+    <!-- BANDA -->
+    <section id="tab-banda" class="panel">
+      <form id="bandaForm" class="card stack">
+        <h2>Tarjeta "Banda pa' estudiar"</h2>
+        <div class="grid-2">
+          <input name="nombre" placeholder="Nombre o apodo" maxlength="40" required />
+          <input name="tema" placeholder="Tema o materia" maxlength="60" required />
+        </div>
+        <input name="contacto" placeholder="Contacto (WhatsApp, Discord, IG)" maxlength="80" required />
+        <textarea name="nota" rows="2" placeholder="Horario disponible o lugar en ICBI..." maxlength="240"></textarea>
+        <button class="btn btn-primary" type="submit">Publicar tarjeta</button>
+      </form>
+      <div id="bandaList" class="stack"></div>
+    </section>
+
+    <!-- DATOS / PLACEHOLDERS -->
+    <section id="tab-datos" class="panel stack">
+      <div id="datosContainer" class="stack"></div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section id="tab-calc" class="panel">
+      <form id="calcForm" class="card stack">
+        <h2>Calculadora rápida de promedio</h2>
+        <div id="rubrosContainer" class="stack"></div>
+        <div class="actions">
+          <button id="addRubroBtn" class="btn btn-ghost" type="button">+ Agregar rubro</button>
+          <button class="btn btn-primary" type="submit">Calcular</button>
+        </div>
+        <p id="calcResult" class="result"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- MODAL MODERADOR -->
+  <dialog id="modDialog" class="dialog">
+    <form id="modLoginForm" method="dialog" class="stack">
+      <h3>Acceso moderador</h3>
+      <input id="modEmail" type="email" placeholder="Correo registrado en Auth" required />
+      <input id="modPass" type="password" placeholder="Contraseña" required />
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Entrar</button>
+        <button id="closeModDialog" class="btn btn-ghost" type="button">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
